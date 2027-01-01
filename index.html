@@ -183,11 +183,10 @@ window.addEventListener('DOMContentLoaded', () => {
 </div>
 
 <script>
-var u = 'https://' + 'unpkg.com' + '/three@0.128.0/build/three.min.js';
-document.write('<scr' + 'ipt src="' + u + '"></scr' + 'ipt>');
-</script>
+var s = document.createElement('script');
+s.src = 'https://' + 'unpkg.com' + '/three@0.128.0/build/three.min.js';
+s.onload = function() {
 
-<script>
 const $ = id => document.getElementById(id);
 
 const HEROES = {
@@ -985,7 +984,9 @@ function animate() {
 
   renderer.render(scene, camera);
 }
-animate();
+  animate();
+};
+document.head.appendChild(s);
 </script>
 </body>
 </html>
